@@ -329,6 +329,37 @@ function GeminiCLIProvider._get_default_model()
   return "auto"
 end
 
+--- @class CopilotProvider : _99.Providers.BaseProvider
+local CopilotProvider = setmetatable({}, { __index = BaseProvider })
+
+--- @param query string
+--- @param context _99.Prompt
+--- @return string[]
+function CopilotProvider._build_command(_, query, context)
+  return {
+    "copilot",
+    -- non-interactive mode requires tool permissions; --allow-all also grants
+    -- path access so writing the response temp file (which may live outside the
+    -- cwd) does not prompt or fail.
+    "--allow-all",
+    "--model",
+    context.model,
+    "--prompt",
+    query,
+  }
+end
+
+--- @return string
+function CopilotProvider._get_provider_name()
+  return "CopilotProvider"
+end
+
+--- @return string
+function CopilotProvider._get_default_model()
+  -- "auto" lets Copilot pick the model automatically. See `copilot --help`.
+  return "auto"
+end
+
 return {
   BaseProvider = BaseProvider,
   OpenCodeProvider = OpenCodeProvider,
@@ -336,4 +367,5 @@ return {
   CursorAgentProvider = CursorAgentProvider,
   KiroProvider = KiroProvider,
   GeminiCLIProvider = GeminiCLIProvider,
+  CopilotProvider = CopilotProvider,
 }

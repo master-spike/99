@@ -436,6 +436,7 @@ Referenced content is automatically resolved and injected into the AI context. N
 | `ClaudeCodeProvider` | `claude` | `claude-sonnet-4-5` |
 | `CursorAgentProvider` | `cursor-agent` | `sonnet-4.5` |
 | `GeminiCLIProvider` | `gemini` | `auto` |
+| `CopilotProvider` | `copilot` | `auto` |
 
 ```lua
 _99.setup({
@@ -461,7 +462,7 @@ The selected model is used for all subsequent requests in the current session.
 
 ### Telescope Provider Selector
 
-Switch between providers (OpenCode, Claude, Cursor, Kiro) without restarting Neovim. Switching provider also resets the model to that provider's default.
+Switch between providers (OpenCode, Claude, Cursor, Kiro, Copilot) without restarting Neovim. Switching provider also resets the model to that provider's default.
 
 ```lua
 vim.keymap.set("n", "<leader>9p", function()

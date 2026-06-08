@@ -87,6 +87,26 @@ describe("providers", function()
     end)
   end)
 
+  describe("CopilotProvider", function()
+    it("builds correct command with model", function()
+      local request = { model = "gpt-5" }
+      local cmd =
+        Providers.CopilotProvider._build_command(nil, "test query", request)
+      eq({
+        "copilot",
+        "--allow-all",
+        "--model",
+        "gpt-5",
+        "--prompt",
+        "test query",
+      }, cmd)
+    end)
+
+    it("has correct default model", function()
+      eq("auto", Providers.CopilotProvider._get_default_model())
+    end)
+  end)
+
   describe("provider integration", function()
     it("can be set as provider override", function()
       local _99 = require("99")
@@ -140,6 +160,17 @@ describe("providers", function()
       end
     )
 
+    it(
+      "uses CopilotProvider default model when provider specified but no model",
+      function()
+        local _99 = require("99")
+
+        _99.setup({ provider = Providers.CopilotProvider })
+        local state = _99.__get_state()
+        eq("auto", state.model)
+      end
+    )
+
     it("uses custom model when both provider and model specified", function()
       local _99 = require("99")
 
@@ -176,6 +207,7 @@ describe("providers", function()
       eq("function", type(Providers.ClaudeCodeProvider.make_request))
       eq("function", type(Providers.CursorAgentProvider.make_request))
       eq("function", type(Providers.GeminiCLIProvider.make_request))
+      eq("function", type(Providers.CopilotProvider.make_request))
     end)
   end)
 end)
