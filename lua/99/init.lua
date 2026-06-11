@@ -323,7 +323,7 @@ function _99.vibe(opts)
     context.user_prompt = o.additional_prompt
     ops.vibe(context, o)
   else
-    capture_prompt(ops.vibe, "Vibe", context, o)
+    capture_prompt(ops.vibe, "Vibe", context, o, o.capture_content)
   end
   return context.xid
 end
@@ -337,7 +337,7 @@ function _99.search(opts)
     context.user_prompt = o.additional_prompt
     ops.search(context, o)
   else
-    capture_prompt(ops.search, "Search", context, o)
+    capture_prompt(ops.search, "Search", context, o, o.capture_content)
   end
   return context.xid
 end
@@ -350,7 +350,13 @@ function _99.tutorial(opts)
     context.user_prompt = opts.additional_prompt
     ops.tutorial(context, opts)
   else
-    capture_prompt(ops.tutorial, "Tutorial", context, opts)
+    capture_prompt(
+      ops.tutorial,
+      "Tutorial",
+      context,
+      opts,
+      opts.capture_content
+    )
   end
 end
 
@@ -363,7 +369,13 @@ function _99.visual(opts)
     context.user_prompt = opts.additional_prompt
     ops.over_range(context, opts)
   else
-    capture_prompt(ops.over_range, "Visual", context, opts)
+    capture_prompt(
+      ops.over_range,
+      "Visual",
+      context,
+      opts,
+      opts.capture_content
+    )
   end
   return context.xid
 end
@@ -399,6 +411,10 @@ end
 
 function _99.clear_previous_requests()
   _99_state.tracking:clear_history()
+end
+
+function _99.prompt_history()
+  require("99.history").pick_prompt()
 end
 
 --- if you touch this function you will be fired

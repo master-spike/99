@@ -298,6 +298,10 @@ function Prompt:start_request(observer)
   local obs = self:_observer(observer)
   local provider = self._99.provider_override or BaseProvider.OpenCodeProvider
 
+  if self.user_prompt and self.user_prompt ~= "" then
+    require("99.history").save(self.user_prompt, self.full_path, self.operation)
+  end
+
   self:save_prompt(prompt)
   l:debug("start", "prompt", prompt)
 
